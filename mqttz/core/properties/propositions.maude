@@ -69,7 +69,7 @@ omod PROPOSITION is
   eq < BI : Broker | infra : {REE} | {< TI : TrustedApp | status : outOfMemory > TEE} > CF |= memErr.TA = true .
   eq < BI : Broker | infra : {REE} | {< TI : TrustedApp | > TEE} > CF |= memErr.TA = false [owise] .
 
---- True if TA is executing a program.
+--- The running flag is set when the TA starts an invocation and cleared when it finishes.
   op running.TA : -> Prop .
   eq < BI : Broker | infra : {REE} | {< TI : TrustedApp | running : true > TEE} > CF |= running.TA = true .
   eq < BI : Broker | infra : {REE} | {< TI : TrustedApp | > TEE} > CF |= running.TA = false [owise] .
@@ -115,14 +115,16 @@ omod PROPOSITION is
    eq < BI : Broker | > CF |= numTaskExceed.TA(M) = false [owise] .
 
 ------------------------------------------------------------
---- Auxilary Functions
+--- Auxiliary Functions
 ------------------------------------------------------------
 
+  --- Keep the messages from PUB in the order in which they arrived.
   op filter : List{MqttzMsg} Oid -> List{MqttzMsg} .
   ceq filter([MSG] BUFFER, PUB) = [MSG] filter(BUFFER, PUB) if PUB == getPublisher(MSG)  .
   eq filter([MSG] BUFFER, PUB) = filter(BUFFER, PUB) [owise] .
   eq filter(nil, PUB) = nil .
 
+  --- Compare each index with the previous one. Equal indices and gaps are allowed.
   op isOrdered : List{MqttzMsg} Nat -> Bool .
   ceq isOrdered([MSG] BUFFER, PREV-MSG-INDEX) = 
    if PREV-MSG-INDEX > CUR-MSG-INDEX then false 

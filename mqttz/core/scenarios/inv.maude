@@ -20,8 +20,7 @@ mod BASE-SCENARIO is
                       infra : {initRa(RAPROG)} | {initTa(TAPROG) initTrustedOS(TAPROG) shareKeys(CLIENTS)},
                       is-running : false, counter : 0 > .
 
---- pub1 send at most 2 message
---- sub1 and sub2 subscribe to a topic
+--- pub(1) publishes up to N messages on topic(0) for sub(1) alone.
 
   op scenario-inv1 : Program Program Configuration Nat -> Configuration .
   eq scenario-inv1(RAPROG, TAPROG, THREAT, N) 
@@ -30,8 +29,7 @@ mod BASE-SCENARIO is
   op scenario-1-sub-list : -> Map{Topic,List{SubId}} .
   eq scenario-1-sub-list = (topic(0) |-> {sub(1)}) .
 
---- pub1~2 send at most 2 message
---- all subscribers subscribe to all topic
+--- pub(1) publishes up to N messages on topic(0) for sub(1) and sub(2).
 
   op scenario-inv2 : Program Program Configuration Nat -> Configuration .
   eq scenario-inv2(RAPROG, TAPROG, THREAT, N) 
@@ -40,8 +38,7 @@ mod BASE-SCENARIO is
   op scenario-2-sub-list : -> Map{Topic,List{SubId}} .
   eq scenario-2-sub-list = (topic(0) |-> {sub(1)} {sub(2)}) .
 
---- pub1~3 send at most 2 message
---- all subscribers subscribe to all topic
+--- pub(1) publishes up to N messages on topic(0) for sub(1), sub(2), and sub(3).
 
   op scenario-inv3 : Program Program Configuration Nat -> Configuration .
   eq scenario-inv3(RAPROG, TAPROG, THREAT, N) 
@@ -50,8 +47,7 @@ mod BASE-SCENARIO is
   op scenario-3-sub-list : -> Map{Topic,List{SubId}} .
   eq scenario-3-sub-list = (topic(0) |-> {sub(1)} {sub(2)} {sub(3)}) .
 
---- pub1~3 send at most 2 message
---- all subscribers subscribe to all topic
+--- pub(1) publishes up to N messages on topic(0) for sub(1) through sub(4).
 
   op scenario-inv4 : Program Program Configuration Nat -> Configuration .
   eq scenario-inv4(RAPROG, TAPROG, THREAT, N) 

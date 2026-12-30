@@ -27,6 +27,7 @@ mod LTL-PROPERTIES is
       /\ ((send.P(2,2) /\ topic.P(2,sub(2))) -> <> recv.S(2,2,pub(2))))  
     ) .
 
+  --- P1N: If the TA neither runs out of memory nor panics, the subscriber should eventually receive the message.
   eq p1n = 
     ([] (~ memErr.TA /\ ~ panic.TA)) -> 
     ([] (send.P(1,1) -> <> recv.S(2,1,pub(1)))) .
@@ -36,6 +37,7 @@ mod LTL-PROPERTIES is
   eq p2 =
     [] (panic.TA -> [] (~ recv.S(2,1,pub(1)))) .
 
+  --- P2N: If the subscriber has not received the message when the TA panics, it should never receive it afterwards.
   eq p2n =
     [] ((panic.TA /\ ~ recv.S(2,1,pub(1))) -> [] (~ recv.S(2,1,pub(1)))) .
 
@@ -52,6 +54,7 @@ mod LTL-PROPERTIES is
   eq p3 =
     [] (memErr.TA -> [] (~ recv.S(2,1,pub(1)))) .
 
+  --- P3N: If the TA is out of memory while the message is still waiting to be sent, the subscriber should never receive it.
   eq p3n =
     [] ((memErr.TA /\ send.P(1,1)) -> [] (~ recv.S(2,1,pub(1)))) .
 
